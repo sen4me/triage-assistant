@@ -32,8 +32,24 @@ def run_text(text: str, cache: Cache = None) -> dict:
 
 
 if __name__ == "__main__":
+    import os
+    from .verdict import judge
+    from .ticket import render, next_id
+
     if len(sys.argv) < 2:
         print("usage: python -m triage.engine <alert_file>")
         sys.exit(1)
+
     text = open(sys.argv[1], encoding="utf-8").read()
-    print(json.dumps(run_text(text), indent=2, ensure_ascii=False))
+    result = run_text(text)
+    v = judge(result)
+
+    tid = next_id()
+    os.makedirs("tickets", exist_ok=True)
+    path = f"tickets/T-{tid:04d}.md"
+    with open(path, "w", encoding="utf-8") as f:
+        f.write(render(result, v, tid))
+
+    print(json.dumps({"ioc": result["ioc"], "verdict": v},
+                     indent=2, ensure_ascii=False))
+    print(f"\nTicket -> {path}")
