@@ -1,0 +1,8 @@
+SIEM Alert #4821 | rule: Suspicious executable downloaded
+severity: high | time: 2026-12-17T03:14:22Z
+user: CORP\jsmith
+host: WS-1042.corp.local
+process: winword.exe
+detail: user downloaded file from http://cdn-update[.]fastdl-test[.]xyz/install.exe
+sha256: 9f4dcc3b5aa765d61d8327deb882cf99d61d8327deb882cf9999999999999999
+dest_ip: 45.178.6.11

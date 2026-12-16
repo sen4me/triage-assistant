@@ -1,0 +1,6 @@
+.venv/
+__pycache__/
+.env
+data/cache.db
+tickets/*.md
+!tickets/README.md
