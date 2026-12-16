@@ -1,0 +1,8 @@
+SIEM Alert #4914 | rule: EICAR test file detected on endpoint
+severity: critical | time: 2026-12-17T11:02:45Z
+user: CORP\asmith
+host: WS-2087.corp.local
+process: explorer.exe
+detail: file eicar_com.zip dropped from http://malshare.com/daily/eicar_com.zip
+md5: 44d88612fea8a8f36de82e1278abb02f
+dest_ip: 91.219.236.67
