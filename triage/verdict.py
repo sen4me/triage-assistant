@@ -25,7 +25,11 @@ def judge(result: dict) -> dict:
         # --- URLhaus ---
         if kind.startswith("urlhaus") and blk.get("malicious"):
             score += 30
-            signals.append(f"URLhaus: в базе malicious ({blk.get('threat')})")
+            threat = blk.get("threat")
+            if threat:
+                signals.append(f"URLhaus: в базе malicious ({threat})")
+            else:
+                signals.append("URLhaus: хост/URL в базе malicious")
 
         # --- возраст домена ---
         if kind == "rdap" and blk.get("age_days") is not None:
