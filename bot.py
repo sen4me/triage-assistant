@@ -41,10 +41,11 @@ def build_summary(result: dict, v: dict) -> tuple[str, str]:
 
     lines = [f"{icon}  T-{tid:04d}  |  {v['score']}/100  |  {v['verdict']}", ""]
     if v["signals"]:
-        lines += [f"• {s}" for s in v["signals"]]
+        lines += [f"• [{s['source']} +{s['points']}] {s['text']}" for s in v["signals"]]
     else:
         lines.append("• сигналов нет — thin enrichment")
     lines.append("")
+    lines.append(f"📊 {v['quality']}")
     lines.append(f"📄 tickets/T-{tid:04d}.md")
     return "\n".join(lines), path
 
@@ -73,7 +74,7 @@ async def handle_alert(message: Message):
 
     # engine блокирующий (сеть) — уводим в поток, чтобы бот не вис
     result = await asyncio.to_thread(run_text, message.text)
-    v = judge(result)
+    v = judge(result, message.text)
     summary, path = build_summary(result, v)
     await message.answer(summary)
 
